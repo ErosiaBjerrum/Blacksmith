@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Front page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="/js/script.js" defer></script>
+</head>
+
+<body>
+
+<h1>Administrator</h1>
+
+<div>
+    <a href="/admin/orders"><button>Ordrer</button></a>
+    <a href="/admin/customers"><button>Kunder</button></a>
+</div>
+
+<h2>Liste over ordrer</h2>
+
+<div th:each="order : ${orders}">
+    <span th:text="'Ordre #' + ${order.orderId}"></span>
+    <span th:text="${order.username}"></span>
+
+    <a th:href="@{/admin/orders(orderId=${order.orderId})}">
+        <button type="button">Vis</button>
+    </a>
+
+    <form method="post" action="/admin/delete-order" style="display:inline;">
+        <input type="hidden" name="orderId" th:value="${order.orderId}">
+        <button type="submit">Slet</button>
+    </form>
+</div>
+
+</body>
+</html>

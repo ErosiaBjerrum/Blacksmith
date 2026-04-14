@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Purchase</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="/js/script.js" defer></script>
+</head>
+
+<body>
+
+<div id="cart-message" class="cart-message">
+    Produktet blev lagt i kurven
+</div>
+
+<h1>Køb våben</h1>
+
+<form method="post" action="/add-to-cart" class="order-line">
+
+    <select id="weapon" name="weapon" required>
+        <option value="" disabled selected>Vælg våben</option>
+        <option th:each="weapon : ${weapons}"
+                th:value="${weapon.id}"
+                th:data-price="${weapon.price}"
+                th:text="${weapon.name + ' (' + weapon.price + ' g)'}">
+        </option>
+    </select>
+
+    <select id="material" name="material" required>
+        <option value="" disabled selected>Vælg materiale</option>
+        <option th:each="material : ${materials}"
+                th:value="${material.id}"
+                th:data-price="${material.price}"
+                th:text="${material.name + ' (' + material.price + ' g)'}">
+        </option>
+    </select>
+
+    <label for="quantity">Antal</label>
+    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+    <span id="line-price">Pris: 0 g</span>
+
+    <button type="submit">Læg i kurv</button>
+
+</form>
+
+<div class="purchase-actions">
+    <a href="/cart">
+        <button type="button">Gå til kurv</button>
+    </a>
+</div>
+
+<p>Saldo: <span th:text="${balance}"></span> g</p>
+
+</body>
+
+</html>

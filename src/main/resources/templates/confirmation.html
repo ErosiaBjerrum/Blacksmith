@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Front page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="/js/script.js" defer></script>
+</head>
+
+
+<body>
+
+<h1>Tak for dit køb!</h1>
+
+<table border="1">
+
+    <tr>
+        <th>Weapon</th>
+        <th>Material</th>
+        <th>Antal</th>
+        <th>Pris</th>
+    </tr>
+
+    <tr th:each="line : ${cart.orderLines}">
+        <td th:text="${line.weaponName}"></td>
+        <td th:text="${line.materialName}"></td>
+        <td th:text="${line.quantity}"></td>
+        <td th:text="${line.price} + ' g'"></td>
+    </tr>
+
+    <p>Ny saldo: <span th:text="${balance}"></span> g</p>
+
+</table>
+
+<br>
+
+<a href="/purchase">Tilbage til shoppen</a>
+
+
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Front page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="/js/script.js" defer></script>
+</head>
+
+<body>
+
+<h1>Din kurv</h1>
+
+<div th:if="${cart != null and !cart.orderLines.isEmpty()}">
+
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <table border="1">
+        <tr>
+            <th>Weapon</th>
+            <th>Material</th>
+            <th>Antal</th>
+            <th>Pris</th>
+        </tr>
+
+        <tr th:each="line, stat : ${cart.orderLines}">
+            <td th:text="${line.weaponName}"></td>
+            <td th:text="${line.materialName}"></td>
+            <td th:text="${line.quantity}"></td>
+            <td th:text="${line.price} + ' g'"></td>
+            <td>
+                <form method="post" action="/remove-from-cart">
+                    <input type="hidden" name="index" th:value="${stat.index}">
+                    <button type="submit">Slet</button>
+                </form>
+            </td>
+        </tr>
+
+    </table>
+
+    <p>Totalpris: <span th:text="${totalPrice}"></span> g</p>
+
+    <br>
+
+    <form method="post" action="/checkout">
+        <button type="submit">Køb</button>
+    </form>
+
+</div>
+
+<div th:if="${cart == null or cart.orderLines.isEmpty()}">
+    <p>Din kurv er tom.</p>
+</div>
+
+<p>Saldo: <span th:text="${balance}"></span> g</p>
+
+<br>
+
+<a href="/purchase">Tilbage til køb</a>
+
+</body>
+
+</html>

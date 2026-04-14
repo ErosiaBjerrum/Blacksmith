@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Create user</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="/js/script.js" defer></script>
+</head>
+
+
+<body>
+
+
+<h1>Vælg rolle, brugernavn og adgangskode</h1>
+
+<p th:if="${error}" th:text="${error}"></p>
+
+<form method="post" action="/create_user">
+
+    <div>
+        <input type="radio" name="role" value="customer">
+        KUNDE
+        <input type="radio" name="role" value="admin">
+        ADMINISTRATOR
+    </div>
+
+    <div>
+        <label for="username">Brugernavn</label>
+        <input type="text" id="username" name="username">
+    </div>
+
+    <div>
+        <label for="password">Adgangskode</label>
+        <input type="password" id="password" name="password">
+    </div>
+
+    <div>
+        <button type="submit">OPRET BRUGER</button>
+    </div>
+
+</form>
+
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+/*  >>> LOGINSIDE <<<   */
+
+form div {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/*  >>> ORDRELINJE <<<   */
+.order-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/*  >>> BEKRÆFTELSE AF VARE LAGT I KURV <<<   */
+
+.cart-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2ecc71;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: none;
+}
